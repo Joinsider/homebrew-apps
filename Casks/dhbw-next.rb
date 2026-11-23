@@ -1,6 +1,6 @@
 cask "dhbw-next" do
-  version "3.0.5"
-  sha256 "ebf812757ecac4f4bc79c13c2138eefd27c890bb6f6c4162590d8ab9ed4dd76e"
+  version "3.0.7"
+  sha256 "23076815ae34f822b36516487291116dcd1a409305373fdc9096c003d54f33fd"
 
   url "https://github.com/Joinsider/dhbw/releases/download/v#{version}/dhbw-student-app-v#{version}.dmg"
   name "DHBW Next"
