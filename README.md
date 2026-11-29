@@ -4,8 +4,8 @@ brew tap joinsider/apps
 ```
 
 Then install one of these apps:
-- dhbw-next
+- horb-studenten-app (formerly dhbw-next; `brew upgrade` moves an existing installation over)
 
 ```shell
-brew install dhbw-next
+brew install --cask horb-studenten-app
 ```

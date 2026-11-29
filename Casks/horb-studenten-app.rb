@@ -1,10 +1,13 @@
-cask "dhbw-next" do
+cask "horb-studenten-app" do
   version "3.0.7"
   sha256 "23076815ae34f822b36516487291116dcd1a409305373fdc9096c003d54f33fd"
 
+  # Up to 3.0.7 the release asset was dhbw-student-app-v<version>.dmg and the app inside was
+  # DHBW-Horb.app. The update workflow rewrites both lines to the new names with the first
+  # release that carries them; until then they point at what 3.0.7 actually shipped.
   url "https://github.com/Joinsider/dhbw/releases/download/v#{version}/dhbw-student-app-v#{version}.dmg"
-  name "DHBW Next"
-  desc "Student application for DHBW Horb"
+  name "Horb Studenten App"
+  desc "Timetable and Dualis grades for students in Horb"
   homepage "https://github.com/Joinsider/dhbw"
 
   livecheck do
@@ -12,8 +15,6 @@ cask "dhbw-next" do
     strategy :github_latest
   end
 
-  # Since 3.0.4 the DMG carries the native SwiftUI app (Apple Silicon, macOS 26), not the
-  # Compose desktop build that was called dhbw-horb-student-app.app.
   depends_on arch: :arm64
   depends_on macos: :sequoia
 

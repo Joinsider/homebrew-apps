@@ -1,0 +1,51 @@
+name: Update horb-studenten-app Cask
+
+on:
+  repository_dispatch:
+    # new-dhbw-release is what releases up to 3.0.7 sent; kept so a re-run of an old release
+    # still lands here.
+    types: [new-horb-studenten-app-release, new-dhbw-release]
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tap repo
+        uses: actions/checkout@v4
+
+      - name: Compute SHA256 of DMG
+        id: sha
+        env:
+          VERSION: ${{ github.event.client_payload.version }}
+        run: |
+          # Strip leading 'v' (e.g. v2.1.0 → 2.1.0)
+          CLEAN_VERSION="${VERSION#v}"
+
+          DMG_URL="https://github.com/Joinsider/dhbw/releases/download/${VERSION}/horb-studenten-app-${VERSION}.dmg"
+
+          # -f: a missing asset must fail the job, not hash GitHub's 404 page into the cask.
+          curl -fsSL "$DMG_URL" -o "$RUNNER_TEMP/app.dmg"
+          SHA=$(shasum -a 256 "$RUNNER_TEMP/app.dmg" | awk '{print $1}')
+          echo "sha256=$SHA" >> "$GITHUB_OUTPUT"
+          echo "clean_version=$CLEAN_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Update cask version, sha256, url and app
+        env:
+          SHA256: ${{ steps.sha.outputs.sha256 }}
+          CLEAN_VERSION: ${{ steps.sha.outputs.clean_version }}
+        run: |
+          CASK="Casks/horb-studenten-app.rb"
+
+          sed -i "s/version \".*\"/version \"$CLEAN_VERSION\"/" "$CASK"
+          sed -i "s/sha256 \".*\"/sha256 \"$SHA256\"/" "$CASK"
+          # From the first release after 3.0.7 on, the asset and the app carry the new name.
+          sed -i 's#^  url ".*"#  url "https://github.com/Joinsider/dhbw/releases/download/v\#{version}/horb-studenten-app-v\#{version}.dmg"#' "$CASK"
+          sed -i 's#^  app ".*"#  app "Horb Studenten App.app"#' "$CASK"
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Casks/horb-studenten-app.rb
+          git commit -m "chore: update horb-studenten-app to ${{ github.event.client_payload.version }}"
+          git push
