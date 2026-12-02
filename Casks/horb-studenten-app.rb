@@ -1,11 +1,11 @@
 cask "horb-studenten-app" do
-  version "3.0.7"
-  sha256 "23076815ae34f822b36516487291116dcd1a409305373fdc9096c003d54f33fd"
+  version "3.1.0"
+  sha256 "e63fde630838b8bf0f01a0d84b9d46dc168cb749189e0f69fc72f5d3302b62c0"
 
   # Up to 3.0.7 the release asset was dhbw-student-app-v<version>.dmg and the app inside was
   # DHBW-Horb.app. The update workflow rewrites both lines to the new names with the first
   # release that carries them; until then they point at what 3.0.7 actually shipped.
-  url "https://github.com/Joinsider/dhbw/releases/download/v#{version}/dhbw-student-app-v#{version}.dmg"
+  url "https://github.com/Joinsider/dhbw/releases/download/v#{version}/horb-studenten-app-v#{version}.dmg"
   name "Horb Studenten App"
   desc "Timetable and Dualis grades for students in Horb"
   homepage "https://github.com/Joinsider/dhbw"
@@ -18,7 +18,7 @@ cask "horb-studenten-app" do
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
-  app "DHBW-Horb.app"
+  app "Horb Studenten App.app"
 
   # The app is sandboxed, so everything it writes lives in its container. The dhbw-next paths
   # are what the earlier Compose build left behind.
