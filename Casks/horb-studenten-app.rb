@@ -1,6 +1,6 @@
 cask "horb-studenten-app" do
-  version "3.1.0"
-  sha256 "e63fde630838b8bf0f01a0d84b9d46dc168cb749189e0f69fc72f5d3302b62c0"
+  version "3.1.1"
+  sha256 "fc515517132aacac5de012346c6ca70628f7747a789cf9f83bbeb97c4c6d49d6"
 
   # Up to 3.0.7 the release asset was dhbw-student-app-v<version>.dmg and the app inside was
   # DHBW-Horb.app. The update workflow rewrites both lines to the new names with the first
